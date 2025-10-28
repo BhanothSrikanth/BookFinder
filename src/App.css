@@ -1,38 +1,130 @@
-.App {
-  text-align: center;
+:root {
+  --bg: #f7fafc;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #1e293b;
+  --accent: #38bdf8;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ---------- Global Styles ---------- */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ---------- App Header ---------- */
+.app-header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background-color: var(--primary);
+  color: #f1f5f9;
+  padding: 0.8rem 1.2rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
-.App-link {
-  color: #61dafb;
+.brand h1 {
+  margin: 0;
+  font-size: 1.4rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* ---------- Navigation ---------- */
+.nav-links {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #f1f5f9;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 4px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Layout ---------- */
+main {
+  min-height: 72vh;
+}
+
+.app-footer {
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- Book Grid ---------- */
+.book-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* ---------- Book Card ---------- */
+.book-card {
+  max-width: 220px;
+  margin: auto;
+  transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ---------- Responsive Adjustments ---------- */
+@media (max-width: 600px) {
+  .app-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
-  to {
-    transform: rotate(360deg);
+
+  .brand h1 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    padding: 4px 6px;
+    flex: 0 0 auto;
+    border-radius: 3px;
+    background: transparent;
+  }
+
+  .nav-links a:hover {
+    background: none;
+    color: var(--accent);
+  }
+
+  .book-list-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .book-card {
+    max-width: 180px;
   }
 }

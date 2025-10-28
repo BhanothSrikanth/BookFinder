@@ -1,0 +1,88 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.modal {
+  background: white;
+  width: 100%;
+  max-width: 920px;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+}
+
+.modal-cover {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  height: 320px;
+}
+
+.modal-content h2 {
+  margin: 0 0 6px;
+}
+
+.modal-authors {
+  color: #444;
+  margin: 4px 0 10px;
+}
+
+.modal-section {
+  margin-top: 12px;
+}
+
+.subject-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.subject-pill {
+  background: #eef6ff;
+  color: #024;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.modal-muted {
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .modal {
+    padding: 12px;
+    max-width: 96%;
+  }
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-cover {
+    height: 360px;
+  }
+}

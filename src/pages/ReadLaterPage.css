@@ -1,0 +1,21 @@
+/* reuse same layout as recent */
+.page-wrap {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 18px;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.recent-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+.empty-note {
+  color: #666;
+  margin-top: 16px;
+}
